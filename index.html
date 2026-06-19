@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gräberpflege – Mit Würde und Sorgfalt</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #2d5a27;
+      --green-mid:    #3e7a35;
+      --green-light:  #5a9e50;
+      --green-pale:   #e8f5e2;
+      --stone:        #7a7a6e;
+      --stone-light:  #c8c8b8;
+      --cream:        #f9f7f2;
+      --text-dark:    #1e2a1a;
+      --text-mid:     #3a4a36;
+      --white:        #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text-dark);
+      background: var(--cream);
+    }
+
+    /* ── Navigation ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(45, 90, 39, 0.92);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo span { color: #a8d89a; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d8f0d0;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(20,45,18,0.60) 0%, rgba(30,60,24,0.40) 60%, rgba(20,45,18,0.70) 100%),
+        url('https://images.unsplash.com/photo-1590764682503-0dce2d7b33c5?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #c8f0be;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.25;
+      max-width: 700px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: #d8eed2;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--green-mid);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-family: inherit;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .scroll-hint svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* ── Section shared ─────────────────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* ── Leistungen ─────────────────────────────────────────── */
+    #leistungen { background: var(--white); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--green-pale);
+      border-radius: 10px;
+      padding: 2rem 1.75rem;
+      border-top: 4px solid var(--green-mid);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 28px rgba(62,122,53,0.18);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── Warum wir ──────────────────────────────────────────── */
+    #warum {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    #warum .section-label { color: #a8d89a; }
+    #warum .section-title { color: var(--white); }
+    #warum .section-sub   { color: #c8e8c0; }
+
+    .trust-list {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .trust-check {
+      flex-shrink: 0;
+      width: 1.6rem;
+      height: 1.6rem;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15rem;
+    }
+
+    .trust-check svg {
+      width: 14px; height: 14px;
+      fill: none; stroke: #fff; stroke-width: 2.5;
+    }
+
+    .trust-item p {
+      font-size: 0.98rem;
+      color: #d8eed2;
+      line-height: 1.6;
+    }
+
+    /* ── Kontakt ─────────────────────────────────────────────── */
+    #kontakt { background: var(--cream); }
+
+    .contact-box {
+      margin-top: 3rem;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .contact-box { grid-template-columns: 1fr; }
+    }
+
+    .contact-info h3 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      font-size: 0.97rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: var(--green-mid);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover { text-decoration: underline; }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+
+    form label {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--stone-light);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.97rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--green-mid);
+    }
+
+    form button {
+      align-self: flex-start;
+      background: var(--green-mid);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 0.8rem 2rem;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    form button:hover { background: var(--green-dark); }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      background: var(--text-dark);
+      color: #8a9e86;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    footer a { color: #a8c8a0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Mobile nav ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      nav { padding: 0.85rem 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">Gräber<span>pflege</span></div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#warum">Über uns</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="start">
+    <div class="hero-badge">Liebevolle Grabpflege seit Jahren</div>
+    <h1>Mit Würde und Sorgfalt –<br>für ein würdiges Andenken</h1>
+    <p>
+      Wir kümmern uns um das Grab Ihrer Lieben, wenn Sie es nicht können –
+      zuverlässig, respektvoll und aus der Region.
+    </p>
+    <a href="#kontakt" class="btn-primary">Jetzt anfragen</a>
+
+    <div class="scroll-hint">
+      <span>Mehr erfahren</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section id="leistungen">
+    <div class="container">
+      <span class="section-label">Was wir tun</span>
+      <h2 class="section-title">Unsere Leistungen</h2>
+      <p class="section-sub">
+        Ob regelmäßige Pflege oder einmalige Herrichtung – wir bieten alles,
+        damit die Ruhestätte Ihrer Angehörigen würdevoll gepflegt bleibt.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <h3>Regelmäßige Grabpflege</h3>
+          <p>
+            Wöchentliche oder monatliche Pflege – Unkraut entfernen,
+            gießen, Pflanzen erneuern und die Grabstelle ordentlich halten.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌸</div>
+          <h3>Bepflanzung &amp; Dekoration</h3>
+          <p>
+            Jahreszeitlich passende Bepflanzung, Grabschmuck zu Feiertagen
+            sowie liebevolle Gestaltung nach Ihren Wünschen.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧹</div>
+          <h3>Grabstein-Reinigung</h3>
+          <p>
+            Schonende Reinigung von Grabstein und Einfassung –
+            für ein gepflegtes, würdiges Erscheinungsbild das ganze Jahr über.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📸</div>
+          <h3>Fotoservice</h3>
+          <p>
+            Wir fotografieren das Grab nach jeder Pflege und senden Ihnen
+            ein Foto – damit Sie aus der Ferne sicher sein können.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warum wir -->
+  <section id="warum">
+    <div class="container">
+      <span class="section-label">Warum wir</span>
+      <h2 class="section-title">Regional, verlässlich, persönlich</h2>
+      <p class="section-sub">
+        Wir sind selbst Teil der Gemeinde und wissen, wie viel ein gepflegtes
+        Grab bedeutet – für die Verstorbenen und für die Hinterbliebenen.
+      </p>
+
+      <div class="trust-list">
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Persönlicher Ansprechpartner vor Ort</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Faire Preise ohne versteckte Kosten</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Pünktlich und zuverlässig nach Absprache</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Individuelle Wünsche werden berücksichtigt</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Fotos nach jeder Pflegeleistung möglich</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <p>Jahrelange Erfahrung in der Region</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+    <div class="container">
+      <span class="section-label">Kontakt</span>
+      <h2 class="section-title">Sprechen Sie uns an</h2>
+      <p class="section-sub">
+        Kein kompliziertes Formular – schreiben Sie uns einfach eine kurze Nachricht
+        oder rufen Sie an. Wir melden uns schnell zurück.
+      </p>
+
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>So erreichen Sie uns</h3>
+          <p>
+            <strong>Telefon:</strong><br>
+            <a href="tel:+4900000000000">+49 000 000 000</a><br><br>
+            <strong>E-Mail:</strong><br>
+            <a href="mailto:info@graeberpflege.de">info@graeberpflege.de</a><br><br>
+            <strong>Region:</strong><br>
+            Musterort und Umgebung<br><br>
+            <strong>Erreichbar:</strong><br>
+            Mo – Fr, 8 – 18 Uhr
+          </p>
+        </div>
+
+        <form action="#" onsubmit="handleSubmit(event)">
+          <label for="name">Ihr Name</label>
+          <input type="text" id="name" name="name" placeholder="Max Mustermann" required />
+
+          <label for="email">E-Mail oder Telefon</label>
+          <input type="text" id="email" name="email" placeholder="max@beispiel.de" required />
+
+          <label for="nachricht">Ihre Nachricht</label>
+          <textarea id="nachricht" name="nachricht" rows="4"
+            placeholder="Um welches Grab geht es, und was wünschen Sie sich?" required></textarea>
+
+          <button type="submit">Nachricht senden</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Gräberpflege – Regional &amp; Verlässlich</p>
+    <p style="margin-top:0.4rem;">
+      <a href="#">Impressum</a> &nbsp;·&nbsp; <a href="#">Datenschutz</a>
+    </p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Gesendet ✓';
+      btn.style.background = '#2d5a27';
+      btn.disabled = true;
+      // TODO: hier mailto:, fetch() oder ein Formularanbieter (z.B. Formspree) einbinden
+    }
+
+    // Navbar-Schatten beim Scrollen
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow =
+        window.scrollY > 10 ? '0 3px 18px rgba(0,0,0,0.35)' : '0 2px 12px rgba(0,0,0,0.25)';
+    });
+  </script>
+
+</body>
+</html>
