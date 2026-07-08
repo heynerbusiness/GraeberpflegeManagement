@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-07T00:00:00.000Z",
+  "title": "Design System: The Keeper's Office",
+  "extensions": {
+    "colorMeta": {
+      "garden-green": {
+        "role": "primary",
+        "displayName": "Garden Green",
+        "canonical": "#3e7a35",
+        "tonalRamp": ["#16290f", "#204019", "#2d5a27", "#3e7a35", "#5a9e50", "#8ac57f", "#bfe3b6", "#e8f5e2"]
+      },
+      "ivy-deep": {
+        "role": "primary-deep",
+        "displayName": "Ivy Deep",
+        "canonical": "#2d5a27",
+        "tonalRamp": ["#0f1f0c", "#1a2f15", "#2d5a27", "#3e7a35", "#5a9e50", "#8ac57f", "#bfe3b6", "#e8f5e2"]
+      },
+      "chart-social": {
+        "role": "chart",
+        "displayName": "Dried-Leaf Gold",
+        "canonical": "#b8935a",
+        "tonalRamp": ["#3d2f1c", "#5c4629", "#7a5e37", "#96784a", "#b8935a", "#d0b384", "#e5d3b0", "#f5ebd9"]
+      },
+      "chart-referral": {
+        "role": "chart",
+        "displayName": "Slate Path",
+        "canonical": "#5a7a8a",
+        "tonalRamp": ["#1c2b31", "#2b414a", "#3d5863", "#4a6c78", "#5a7a8a", "#84a0ac", "#b3cbd3", "#dcebee"]
+      },
+      "chart-email": {
+        "role": "chart",
+        "displayName": "Dusk Plum",
+        "canonical": "#6a4a5a",
+        "tonalRamp": ["#241a20", "#382831", "#4d3742", "#5a3f4d", "#6a4a5a", "#8f6d7c", "#b89ba5", "#ddc9d0"]
+      },
+      "weathered-stone": {
+        "role": "chart-neutral",
+        "displayName": "Weathered Stone",
+        "canonical": "#7a7a6e",
+        "tonalRamp": ["#232320", "#39392f", "#4f4f43", "#63635a", "#7a7a6e", "#a0a094", "#c8c8b8", "#e8e8de"]
+      },
+      "signal-caution": {
+        "role": "signal",
+        "displayName": "Signal Caution",
+        "canonical": "#8a4a3a",
+        "tonalRamp": ["#2e1811", "#48261a", "#653525", "#7a3e2f", "#8a4a3a", "#b0705f", "#d4a494", "#eecfc4"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Room Title", "purpose": "Section/room titles (Lobby, Records, Exits)." },
+      "body": { "displayName": "Body", "purpose": "Supporting copy, descriptions, insight callouts." },
+      "label": { "displayName": "Structural Label", "purpose": "Eyebrows, axis labels, table headers — used sparingly." }
+    },
+    "shadows": [
+      { "name": "ambient-nav", "value": "0 2px 12px rgba(0,0,0,0.25)", "purpose": "Fixed top nav at rest." },
+      { "name": "button-lift", "value": "0 4px 18px rgba(0,0,0,0.3)", "purpose": "Primary button at rest, pairs with hover lift." },
+      { "name": "room-hover-glow", "value": "0 8px 28px rgba(62,122,53,0.18)", "purpose": "Room/card hover state, tinted with garden-green." },
+      { "name": "panel-shadow", "value": "0 4px 24px rgba(0,0,0,0.08)", "purpose": "Elevated panels/modals above the page." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "ease-out", "purpose": "Default transition easing (background, transform, border-color)." },
+      { "name": "duration-fast", "value": "0.2s", "purpose": "Hover/focus state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call-to-action button, used for the dashboard's primary interactions.",
+      "html": "<button class=\"ds-btn-primary\">Jetzt ansehen</button>",
+      "css": ".ds-btn-primary { background: #3e7a35; color: #ffffff; padding: 14px 35px; border: none; border-radius: 6px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; letter-spacing: 0.04em; box-shadow: 0 4px 18px rgba(0,0,0,0.3); transition: background 0.2s, transform 0.15s; cursor: pointer; } .ds-btn-primary:hover { background: #2d5a27; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid #5a9e50; outline-offset: 2px; }"
+    },
+    {
+      "name": "Room Tile",
+      "kind": "card",
+      "refersTo": "room-tile",
+      "description": "The dashboard's core structural unit — one topic/room (traffic, content, exits) per tile, with a top accent as a 'door lintel' cue.",
+      "html": "<div class=\"ds-room-tile\"><h3>Lobby — Traffic</h3><p>Sessions and visitors at a glance.</p></div>",
+      "css": ".ds-room-tile { background: #e8f5e2; border-radius: 10px; border-top: 4px solid #3e7a35; padding: 24px 28px; transition: box-shadow 0.2s, transform 0.2s; font-family: Georgia, 'Times New Roman', serif; } .ds-room-tile h3 { color: #2d5a27; font-size: 1.15rem; margin-bottom: 0.6rem; } .ds-room-tile p { color: #3a4a36; font-size: 0.95rem; line-height: 1.65; } .ds-room-tile:hover { box-shadow: 0 8px 28px rgba(62,122,53,0.18); transform: translateY(-3px); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text/date range input for dashboard filters and forms.",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"Zeitraum wählen\" />",
+      "css": ".ds-input { width: 100%; padding: 11px 14px; border: 1px solid #c8c8b8; border-radius: 6px; font-family: Georgia, 'Times New Roman', serif; font-size: 0.97rem; color: #1e2a1a; background: #f9f7f2; transition: border-color 0.2s; } .ds-input:focus { outline: none; border-color: #3e7a35; }"
+    },
+    {
+      "name": "Room Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Fixed top navigation, repurposed from the marketing site's nav to switch between dashboard rooms (Lobby, Records, Exits).",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav-logo\">Gräber<span>pflege</span></div><ul class=\"ds-nav-links\"><li><a href=\"#lobby\">Lobby</a></li><li><a href=\"#records\">Records</a></li><li><a href=\"#exits\">Exits</a></li></ul></nav>",
+      "css": ".ds-nav { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; background: rgba(45,90,39,0.92); backdrop-filter: blur(6px); box-shadow: 0 2px 12px rgba(0,0,0,0.25); font-family: Georgia, 'Times New Roman', serif; } .ds-nav-logo { font-size: 1.2rem; font-weight: bold; color: #ffffff; letter-spacing: 0.04em; } .ds-nav-logo span { color: #a8d89a; } .ds-nav-links { display: flex; gap: 2rem; list-style: none; } .ds-nav-links a { color: #d8f0d0; text-decoration: none; font-size: 1rem; letter-spacing: 0.03em; transition: color 0.2s; } .ds-nav-links a:hover { color: #ffffff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Keeper's Office",
+    "overview": "Picture a small office built into the edge of a graveyard's grounds-keeping building: a desk, a ledger, a window looking out over tended plots and old stone. The person who sits there isn't selling anything — they're the one who actually knows how the grounds are doing, and they check in every morning. That's this dashboard. It doesn't perform enthusiasm or urgency; it reports, quietly and precisely, so a real decision can follow. The system inherits the marketing site's palette (garden greens, weathered stone, parchment cream, a single serif typeface) so the dashboard and the public site read as the same institution, not two different products glued together. What's new is the spatial idea at the center of this project: rooms, not tiles.",
+    "keyCharacteristics": [
+      "Single inherited serif voice, carried over from the public site for institutional continuity",
+      "Muted, low-saturation multi-hue palette for data series — considered, not a bright categorical rainbow",
+      "Soft, ambient elevation (the same restrained shadow language as the marketing site)",
+      "Spatial navigation (rooms) as real information architecture, not decorative skin",
+      "Refined, precise component edges — slightly tighter than the marketing site's warmer public components"
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "signal-caution exists to flag one thing needing attention; it never decorates a chart series and never appears more than once per screen.", "section": "colors" },
+      { "name": "The Workhorse Rule", "body": "Garden Green always represents Organic Search in charts, matching its role as the biggest, steadiest channel.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "No second typeface. Weight and size carry all the hierarchy.", "section": "typography" },
+      { "name": "The Tinted Glow Rule", "body": "Hover elevation on brand-colored surfaces uses a shadow tinted with garden-green, not generic black.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do treat rooms as real navigation — the room you're in determines what data you see.",
+      "Do keep the data-series palette muted and consistent — same channel, same color, every time.",
+      "Do use tabular-nums on the existing serif for numeric tables rather than adding a second typeface.",
+      "Do tint hover shadows with garden-green on brand-colored surfaces."
+    ],
+    "donts": [
+      "Don't build a cluttered spreadsheet dump — dense tables with no visual hierarchy.",
+      "Don't use cartoonish or Halloween-toned graveyard imagery.",
+      "Don't default to generic SaaS dashboard clichés: identical KPI card grids, hero-metric templates, blue/purple gradients.",
+      "Don't use gradient text, extra side-stripe borders, or glassmorphism as decoration.",
+      "Don't introduce a second typeface for contrast.",
+      "Don't use red for caution/error states — signal-caution's muted rust carries that role."
+    ]
+  }
+}

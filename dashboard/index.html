@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Übersicht – Gräberpflege Dashboard</title>
+  <meta name="description" content="Internes Traffic-Dashboard für graeberpflege.de – Besuche, Verweildauer, Seiten und Absprünge." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="dash-header">
+    <div class="hero-strip" aria-hidden="true"></div>
+
+    <div class="header-bar">
+      <div class="brand">
+        <span class="brand-mark">Gräber<span>pflege</span></span>
+        <span class="brand-sub">Keeper's Office · Übungsdaten</span>
+      </div>
+
+      <nav class="room-nav" aria-label="Räume">
+        <a href="#reception" data-room="reception">
+          <svg viewBox="0 0 24 32" class="stone-icon" aria-hidden="true"><path d="M2 30 V14 C2 6 6 2 12 2 C18 2 22 6 22 14 V30 Z"/></svg>
+          Empfang
+        </a>
+        <a href="#lobby" data-room="lobby">
+          <svg viewBox="0 0 24 32" class="stone-icon" aria-hidden="true"><path d="M2 30 V14 C2 6 6 2 12 2 C18 2 22 6 22 14 V30 Z"/></svg>
+          Lobby
+        </a>
+        <a href="#records" data-room="records">
+          <svg viewBox="0 0 24 32" class="stone-icon" aria-hidden="true"><path d="M2 30 V14 C2 6 6 2 12 2 C18 2 22 6 22 14 V30 Z"/></svg>
+          Aufzeichnungen
+        </a>
+        <a href="#exits" data-room="exits">
+          <svg viewBox="0 0 24 32" class="stone-icon" aria-hidden="true"><path d="M2 30 V14 C2 6 6 2 12 2 C18 2 22 6 22 14 V30 Z"/></svg>
+          Ausgänge
+        </a>
+      </nav>
+
+      <div class="range-control">
+        <label for="range-select">Zeitraum</label>
+        <select id="range-select">
+          <option value="7">Letzte 7 Tage</option>
+          <option value="30" selected>Letzte 30 Tage</option>
+          <option value="90">Letzte 90 Tage</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="room-view" aria-live="polite">
+    <!-- Rendered by app.js -->
+  </main>
+
+  <footer class="dash-footer">
+    <p>Übungsdaten zu Lernzwecken – keine echten Website-Besucher. · <a href="../index.html">Zur Website</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
